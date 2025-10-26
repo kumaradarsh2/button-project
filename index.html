@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<head>
+    <title>Button</title>
+</head>
+    <body>
+        <!-- <input id="clickMe" type="button" value="clickme" onclick="doFunction();" /> -->
+         <button id="clickMe" onclick="changeInnerText()">Light</button>
+         <p>Clicks: <span id="counter">0</span></p>
+    </body>
+    <script>
+        function doFunction() {
+            alert("Did something");
+        }
+
+        // after refreshing the page, the script should load
+        const counter = document.getElementById("counter").innerHTML;
+        console.log(counter);
+        localStorage.setItem("somekey", counter);
+        <!-- console.log(localStorage); -->
+        //localStorage.getItem("somekey");
+        //console.log(localStorage["somekey"]);
+
+        function changeInnerText() {
+            // so everytime this function is called I need to increase the counter by one
+            let counterElement = document.getElementById("counter");
+            let counter = counterElement.innerHTML;
+            // console.log(typeof counter.innerHTML); // string type
+            counter = parseInt(counter);
+            counter++;
+
+            counterElement.innerHTML = counter;
+
+            let btn = document.getElementById("clickMe");
+            if (btn.innerHTML == "Light") {
+                btn.innerHTML = "Dark";
+                return;
+            }
+            btn.innerHTML = "Light";
+        }
+
+        //- Using a function pointer:
+        // document.getElementById("clickMe").onclick = doFunction;
+
+        //- Using an anonymous function:
+        // document.getElementById("clickMe").onclick = function () { alert('hello!'); };
+    </script>
+</html>
